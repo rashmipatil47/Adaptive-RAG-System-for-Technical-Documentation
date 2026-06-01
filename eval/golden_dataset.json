@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q001",
+    "question": "What is the purpose of asyncio in Python?",
+    "ground_truth": "asyncio is Python's built-in library for writing concurrent code using async/await syntax. It enables single-threaded concurrency through an event loop, allowing I/O-bound tasks to run efficiently without blocking, making it ideal for network operations, file I/O, and building async web servers.",
+    "relevant_sources": ["https://docs.python.org/3/library/asyncio.html"]
+  },
+  {
+    "id": "q002",
+    "question": "How do you create a background task in FastAPI?",
+    "ground_truth": "FastAPI supports background tasks using the BackgroundTasks class. You add it as a dependency in your endpoint function and call add_task() to schedule work to run after the response is returned. For heavier workloads that need retries or persistence, Celery workers are recommended.",
+    "relevant_sources": ["https://fastapi.tiangolo.com/tutorial/"]
+  },
+  {
+    "id": "q003",
+    "question": "What is Qdrant and what distance metrics does it support?",
+    "ground_truth": "Qdrant is an open-source vector database optimised for similarity search. It stores high-dimensional vectors with payloads and supports multiple distance metrics: Cosine similarity, Dot product, and Euclidean distance. It offers both in-memory and disk-backed storage options.",
+    "relevant_sources": ["https://qdrant.tech/documentation/concepts/"]
+  },
+  {
+    "id": "q004",
+    "question": "How does Cohere Rerank work?",
+    "ground_truth": "Cohere Rerank is a cross-encoder model that takes a query and a list of documents, then scores each document by directly attending to both the query and document together. Unlike bi-encoders, it computes relevance scores by considering query-document interaction, producing more accurate rankings at the cost of higher latency.",
+    "relevant_sources": ["https://docs.cohere.com/reference/rerank"]
+  },
+  {
+    "id": "q005",
+    "question": "What is the difference between async def and def in Python?",
+    "ground_truth": "def defines a regular synchronous function that blocks the thread during execution. async def defines a coroutine that can be paused at await points, allowing the event loop to run other tasks while waiting for I/O. Coroutines must be awaited or run via asyncio.run().",
+    "relevant_sources": ["https://docs.python.org/3/library/asyncio.html"]
+  },
+  {
+    "id": "q006",
+    "question": "How do you define a path parameter in FastAPI?",
+    "ground_truth": "Path parameters in FastAPI are defined in the URL path with curly braces and declared as function parameters with matching names. FastAPI automatically performs type conversion and validation. You can add validation constraints using Path() with parameters like ge, le, min_length, and regex.",
+    "relevant_sources": ["https://fastapi.tiangolo.com/tutorial/"]
+  },
+  {
+    "id": "q007",
+    "question": "What is a collection in Qdrant?",
+    "ground_truth": "A collection in Qdrant is a named set of points (vectors with payloads). All vectors in a collection must have the same dimensionality and use the same distance metric, which is specified at creation time. Collections support CRUD operations and can be filtered using payload conditions.",
+    "relevant_sources": ["https://qdrant.tech/documentation/concepts/"]
+  },
+  {
+    "id": "q008",
+    "question": "How does LangChain support document loading?",
+    "ground_truth": "LangChain provides document loaders for many sources including PDFs, web pages, GitHub repos, Markdown files, databases, and cloud storage. Loaders return lists of Document objects with page_content and metadata fields. These standardised objects plug directly into LangChain's text splitters and vector store integrations.",
+    "relevant_sources": ["https://python.langchain.com/docs/introduction/"]
+  },
+  {
+    "id": "q009",
+    "question": "What is the event loop in asyncio?",
+    "ground_truth": "The asyncio event loop is the core execution mechanism that runs and manages coroutines. It monitors I/O operations, schedules callbacks, and switches between tasks at await points. There is typically one event loop per thread. asyncio.run() creates and runs a new event loop for the duration of a coroutine.",
+    "relevant_sources": ["https://docs.python.org/3/library/asyncio.html"]
+  },
+  {
+    "id": "q010",
+    "question": "What is dependency injection in FastAPI?",
+    "ground_truth": "FastAPI's dependency injection system uses Depends() to declare shared logic that is automatically resolved and injected into route functions. Dependencies can be async or sync, can have their own sub-dependencies, and can be used for database sessions, authentication, rate limiting, and shared parameters.",
+    "relevant_sources": ["https://fastapi.tiangolo.com/tutorial/"]
+  },
+  {
+    "id": "q011",
+    "question": "How does vector similarity search work?",
+    "ground_truth": "Vector similarity search finds documents whose vector embeddings are closest to a query vector using a distance metric like cosine similarity or Euclidean distance. Approximate Nearest Neighbour (ANN) algorithms like HNSW enable fast search at scale by trading exact results for performance, typically achieving >95% recall.",
+    "relevant_sources": ["https://qdrant.tech/documentation/concepts/"]
+  },
+  {
+    "id": "q012",
+    "question": "What are LangChain text splitters and when should you use them?",
+    "ground_truth": "LangChain text splitters divide long documents into chunks suitable for embedding. RecursiveCharacterTextSplitter is the general-purpose default. SemanticChunker splits at semantic boundaries. Language-specific splitters handle code. The choice of splitter significantly affects retrieval quality — code chunks should preserve function boundaries, while prose benefits from semantic splitting.",
+    "relevant_sources": ["https://python.langchain.com/docs/introduction/"]
+  },
+  {
+    "id": "q013",
+    "question": "How do you handle errors in async Python code?",
+    "ground_truth": "Errors in async code are handled with standard try/except blocks inside coroutines. For concurrent tasks created with asyncio.gather(), exceptions propagate when you await the result. asyncio.gather(return_exceptions=True) captures exceptions as return values instead of raising. Task exceptions can also be accessed via task.exception().",
+    "relevant_sources": ["https://docs.python.org/3/library/asyncio.html"]
+  },
+  {
+    "id": "q014",
+    "question": "What Pydantic features does FastAPI use for validation?",
+    "ground_truth": "FastAPI uses Pydantic v2 models to validate request bodies, query parameters, path parameters, and response models. It leverages Field() for constraints, validator decorators for custom logic, and automatic JSON schema generation for OpenAPI docs. Type annotations on function parameters trigger automatic parsing and validation.",
+    "relevant_sources": ["https://fastapi.tiangolo.com/tutorial/"]
+  },
+  {
+    "id": "q015",
+    "question": "How does Qdrant payload filtering work?",
+    "ground_truth": "Qdrant payload filtering applies boolean conditions to metadata fields stored alongside vectors. Filters use must, should, and must_not clauses combined with conditions like match (exact), range (numeric), geo_bounding_box, and has_id. Filters are applied during vector search, not as a post-processing step, making them highly efficient.",
+    "relevant_sources": ["https://qdrant.tech/documentation/concepts/"]
+  },
+  {
+    "id": "q016",
+    "question": "What is LCEL (LangChain Expression Language)?",
+    "ground_truth": "LCEL is LangChain's declarative way to compose chains using the pipe operator (|). Components like prompts, LLMs, output parsers, and retrievers can be chained together. LCEL chains support streaming, batch processing, and async execution out of the box, and automatically handle input/output compatibility between components.",
+    "relevant_sources": ["https://python.langchain.com/docs/introduction/"]
+  },
+  {
+    "id": "q017",
+    "question": "What is asyncio.gather() used for?",
+    "ground_truth": "asyncio.gather() runs multiple coroutines concurrently and waits for all of them to complete. It returns results in the same order as the input coroutines. If any coroutine raises an exception, gather() cancels the remaining tasks and re-raises the exception, unless return_exceptions=True is passed.",
+    "relevant_sources": ["https://docs.python.org/3/library/asyncio.html"]
+  },
+  {
+    "id": "q018",
+    "question": "How do you add OpenAPI documentation to a FastAPI endpoint?",
+    "ground_truth": "FastAPI automatically generates OpenAPI documentation from type hints, Pydantic models, and docstrings. You can enhance it using the summary and description parameters on route decorators, tags for grouping, response_model for typed responses, and responses for documenting error codes. The interactive docs are served at /docs (Swagger UI) and /redoc.",
+    "relevant_sources": ["https://fastapi.tiangolo.com/tutorial/"]
+  },
+  {
+    "id": "q019",
+    "question": "How does Qdrant handle approximate nearest neighbour search?",
+    "ground_truth": "Qdrant uses HNSW (Hierarchical Navigable Small World) graphs for ANN search. HNSW builds a multi-layer graph where higher layers contain fewer nodes with long-range connections for fast navigation, and lower layers contain more nodes for precision. This achieves sub-linear search time with tunable recall via the ef (exploration factor) parameter.",
+    "relevant_sources": ["https://qdrant.tech/documentation/concepts/"]
+  },
+  {
+    "id": "q020",
+    "question": "What is the difference between a LangChain chain and an agent?",
+    "ground_truth": "A LangChain chain follows a fixed, predetermined sequence of steps defined at build time. An agent uses an LLM to decide at runtime which tools to call and in what order, looping until the task is complete. Chains are faster and more predictable; agents are more flexible but harder to control and more expensive to run.",
+    "relevant_sources": ["https://python.langchain.com/docs/introduction/"]
+  }
+]
